@@ -1,0 +1,16 @@
+namespace field_notes
+
+test "rotate task credentials without a live service" {
+    let body = r#"{"AccessKeyId":"EXAMPLE1","SecretAccessKey":"fictional","Token":"first","Expiration":"2026-12-01T12:00:00Z"}"#
+    let now = std.time.parse_rfc3339("2026-12-01T11:56:00Z")?
+    let session = blood_aws_credentials.parse_ecs(body, now)?
+    assert session.status(now) == .Refresh
+    let next = body.replace("12:00:00Z", "18:00:00Z").replace("first", "second")
+    session.refresh(next, now)?
+    assert session.status(now) == .Current
+    let keys = session.keys(now)?
+    assert keys.session_token == "second"
+    assert "$session $keys" == "<redacted> <redacted>"
+    let later = std.time.parse_rfc3339("2026-12-01T18:00:00Z")?
+    assert (try session.keys(later)) is .Err(.Expired)
+}

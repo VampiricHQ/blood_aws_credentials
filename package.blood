@@ -1,0 +1,5 @@
+Package {
+    name: "blood_aws_credentials"
+    version: "0.0.1"
+    caps: []
+}
