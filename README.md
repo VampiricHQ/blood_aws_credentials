@@ -7,7 +7,7 @@ The caller provides the response and the current time. This library never querie
 ## Install
 
 ```sh
-blood pkg add github:maplepreneur/blood_aws_credentials@v0.0.1
+blood pkg add github:VampiricHQ/blood_aws_credentials@v0.0.1
 blood pkg why blood_aws_credentials
 ```
 
